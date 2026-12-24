@@ -10,15 +10,23 @@
 
 <style>
 
+:root {
+    --navy: #00005c;
+    --blue: #0073e6;
+    --pink: #ef5e82;
+    --light-blue: #eef4ff;
+    --border: #dce5f2;
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    font-family: Biennale, Arial, sans-serif;
     background: #ffffff;
-    color: #00005c;
+    color: var(--navy);
 }
 
 .chatbot {
@@ -26,132 +34,292 @@ body {
     flex-direction: column;
     height: 100vh;
     min-height: 320px;
+    background: white;
 }
 
+/* HEADER */
+
 .header {
-    background: #00005c;
+    background: var(--navy);
     color: white;
-    padding: 20px;
-    font-size: 22px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ai-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.header-title {
+    font-size: 21px;
     font-weight: bold;
 }
 
-.subtitle {
-    font-size: 13px;
-    font-weight: normal;
-    margin-top: 5px;
+.header-subtitle {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-top: 4px;
 }
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #5de0a1;
+}
+
+/* CONVERSATION */
 
 .messages {
     flex: 1;
     overflow-y: auto;
-    padding: 20px;
+    padding: 26px;
     background: #ffffff;
 }
 
+.message-row {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.message-row.user-row {
+    justify-content: flex-end;
+}
+
 .message {
-    padding: 14px 18px;
-    margin-bottom: 14px;
-    border-radius: 12px;
-    max-width: 85%;
-    line-height: 1.5;
+    max-width: 78%;
+    padding: 16px 20px;
+    border-radius: 16px;
+    line-height: 1.6;
+    font-size: 15px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 
-.user {
-    background: #0073e6;
-    color: white;
-    margin-left: auto;
-    border-bottom-right-radius: 3px;
+.bot {
+    background: var(--light-blue);
+    color: var(--navy);
+    border-bottom-left-radius: 4px;
 }
 
-.bot {
-    background: #eef4ff;
-    color: #00005c;
-    margin-right: auto;
-    border-bottom-left-radius: 3px;
+.user {
+    background: var(--blue);
+    color: white;
+    border-bottom-right-radius: 4px;
 }
+
+/* SOURCES */
 
 .source {
-    margin-top: 12px;
-    padding-top: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
     border-top: 1px solid #cbd8f0;
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--blue);
 }
+
+/* EMAIL SUPPORT */
 
 .support-link {
     display: inline-block;
-    margin-top: 12px;
-    padding: 10px 14px;
-    background: #ef5e82;
-    color: #00005c;
+    margin-top: 14px;
+    padding: 11px 18px;
+    background: var(--pink);
+    color: var(--navy);
     text-decoration: none;
-    border-radius: 6px;
+    border-radius: 8px;
+    font-size: 13px;
     font-weight: bold;
 }
 
-.input-area {
+.support-link:hover {
+    filter: brightness(0.95);
+}
+
+/* SUGGESTED QUESTIONS */
+
+.suggestions {
     display: flex;
     gap: 10px;
-    padding: 15px;
-    border-top: 1px solid #dddddd;
+    padding: 12px 24px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+}
+
+.suggestion {
+    background: #f5f8ff;
+    color: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 9px 14px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.suggestion:hover {
+    background: var(--light-blue);
+}
+
+/* INPUT */
+
+.input-area {
+    display: flex;
+    gap: 12px;
+    padding: 18px 24px;
+    border-top: 1px solid var(--border);
     background: white;
 }
 
 input {
     flex: 1;
     min-width: 0;
-    padding: 12px;
-    border: 1px solid #a0a0a0;
-    border-radius: 6px;
-    font-size: 16px;
+    border: 1px solid #b7c6db;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    outline: none;
 }
 
-button {
-    background: #0073e6;
+input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px #0073e622;
+}
+
+.send-button {
+    background: var(--blue);
     color: white;
     border: none;
-    border-radius: 6px;
-    padding: 12px 20px;
-    font-size: 16px;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
 }
 
-button:hover {
+.send-button:hover {
     background: #005bb5;
 }
 
-button:disabled {
+.send-button:disabled {
     opacity: 0.6;
     cursor: wait;
 }
 
+/* FOOTER */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 24px;
+    background: #f8faff;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: #59677d;
+}
+
+.clear-button {
+    background: transparent;
+    border: none;
+    color: var(--blue);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* TYPING INDICATOR */
+
+.typing {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.typing span {
+    width: 7px;
+    height: 7px;
+    background: var(--blue);
+    border-radius: 50%;
+    animation: bounce 1.2s infinite;
+}
+
+.typing span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+    }
+
+    30% {
+        transform: translateY(-5px);
+    }
+}
+
 :focus-visible {
-    outline: 3px solid #ef5e82;
+    outline: 3px solid var(--pink);
     outline-offset: 2px;
 }
 
-@media (max-width: 480px) {
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
     .header {
         padding: 14px;
-        font-size: 18px;
+    }
+
+    .header-title {
+        font-size: 17px;
     }
 
     .messages {
-        padding: 12px;
+        padding: 14px;
     }
 
     .message {
-        max-width: 95%;
+        max-width: 94%;
+        font-size: 14px;
+    }
+
+    .suggestions {
+        padding: 10px;
     }
 
     .input-area {
         padding: 10px;
     }
 
-    button {
-        padding: 10px 12px;
+    .footer {
+        padding: 10px;
     }
 }
 
@@ -162,30 +330,71 @@ button:disabled {
 
 <div class="chatbot">
 
-    <header class="header">
-        AI Relocating Assistance
+    <!-- HEADER -->
 
-        <div class="subtitle">
-            Your AI-powered relocation policy assistant
+    <header class="header">
+
+        <div class="header-left">
+
+            <div class="ai-icon" aria-hidden="true">
+                ✦
+            </div>
+
+            <div>
+                <div class="header-title">
+                    AI Relocating Assistance
+                </div>
+
+                <div class="header-subtitle">
+                    Your AI-powered relocation policy assistant
+                </div>
+            </div>
+
         </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            <span>AI Assistant</span>
+        </div>
+
     </header>
+
+    <!-- CHAT MESSAGES -->
 
     <main
         id="messages"
         class="messages"
         role="log"
         aria-live="polite"
-        aria-relevant="additions"
         aria-label="Chat conversation">
 
-        <div class="message bot">
-            Hello! I'm your AI Relocating Assistant.
-
-            Ask me a question about the relocation policy,
-            and I'll help you find the relevant information.
-        </div>
-
     </main>
+
+    <!-- SUGGESTED QUESTIONS -->
+
+    <div class="suggestions">
+
+        <button class="suggestion"
+                type="button"
+                data-question="What relocation expenses are covered?">
+            Relocation expenses
+        </button>
+
+        <button class="suggestion"
+                type="button"
+                data-question="What documents are required?">
+            Required documents
+        </button>
+
+        <button class="suggestion"
+                type="button"
+                data-question="Is accommodation provided?">
+            Accommodation
+        </button>
+
+    </div>
+
+    <!-- INPUT -->
 
     <form class="input-area" id="chatForm">
 
@@ -193,17 +402,40 @@ button:disabled {
             id="question"
             type="text"
             maxlength="1000"
-            aria-label="Type your question"
+            aria-label="Ask a question"
             placeholder="Ask your question..."
-            autocomplete="off"
             required
         >
 
-        <button id="sendButton" type="submit">
+        <button
+            id="sendButton"
+            class="send-button"
+            type="submit">
+
             Send
+
         </button>
 
     </form>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <span>
+            Answers are based on the approved relocation policy.
+        </span>
+
+        <button
+            id="clearChat"
+            class="clear-button"
+            type="button">
+
+            Clear chat
+
+        </button>
+
+    </footer>
 
 </div>
 
@@ -212,43 +444,65 @@ button:disabled {
 const form = document.getElementById("chatForm");
 const input = document.getElementById("question");
 const messages = document.getElementById("messages");
-const button = document.getElementById("sendButton");
+const sendButton = document.getElementById("sendButton");
+const clearButton = document.getElementById("clearChat");
 
 function addMessage(text, type) {
 
-    const message = document.createElement("div");
+    const row = document.createElement("div");
+    row.className = "message-row";
 
-    message.className = "message " + type;
+    if (type === "user") {
+        row.classList.add("user-row");
+    }
 
-    message.textContent = text;
+    const bubble = document.createElement("div");
+    bubble.className = "message " + type;
+    bubble.textContent = text;
 
-    messages.appendChild(message);
+    row.appendChild(bubble);
+    messages.appendChild(row);
 
     messages.scrollTop = messages.scrollHeight;
 
-    return message;
+    return bubble;
 }
 
-form.addEventListener("submit", async function(event) {
+function welcome() {
 
-    event.preventDefault();
+    messages.innerHTML = "";
 
-    const question = input.value.trim();
+    addMessage(
+        "Hello! I'm your AI Relocating Assistant.\n\n" +
+        "Ask me anything about the relocation policy. " +
+        "I'll help you find relevant information " +
+        "and provide source references when available.",
+        "bot"
+    );
+}
 
-    if (!question) {
-        return;
-    }
+welcome();
+
+async function sendQuestion(question) {
+
+    if (!question.trim()) return;
 
     addMessage(question, "user");
 
     input.value = "";
+    sendButton.disabled = true;
 
-    button.disabled = true;
+    const loading = addMessage("", "bot");
 
-    const loading = addMessage(
-        "Searching the relocation policy...",
-        "bot"
-    );
+    const typing = document.createElement("div");
+    typing.className = "typing";
+    typing.setAttribute("aria-label", "Assistant is responding");
+
+    for (let i = 0; i < 3; i++) {
+        typing.appendChild(document.createElement("span"));
+    }
+
+    loading.appendChild(typing);
 
     try {
 
@@ -268,31 +522,24 @@ form.addEventListener("submit", async function(event) {
 
         const data = await response.json();
 
-        loading.remove();
+        loading.textContent =
+            data.answer || "No answer was returned.";
 
-        const answer = addMessage(
-            data.answer || "No answer was returned.",
-            "bot"
-        );
-
-        // Display PDF source references
         if (
             Array.isArray(data.sources) &&
             data.sources.length > 0
         ) {
 
-            const reference = document.createElement("div");
+            const source = document.createElement("div");
+            source.className = "source";
 
-            reference.className = "source";
-
-            reference.textContent =
+            source.textContent =
                 "Source: Relocation Policy | PDF page(s): " +
                 data.sources.join(", ");
 
-            answer.appendChild(reference);
+            loading.appendChild(source);
         }
 
-        // Display email support link
         if (
             (data.answer || "").includes(
                 "sudeepanth@gmail.com"
@@ -309,25 +556,46 @@ form.addEventListener("submit", async function(event) {
 
             link.textContent = "Contact Support";
 
-            answer.appendChild(link);
+            loading.appendChild(link);
         }
 
     } catch (error) {
 
-        loading.remove();
-
-        addMessage(
+        loading.textContent =
             "Unable to connect to the assistant. " +
-            "Please try again later.",
-            "bot"
-        );
+            "Please try again later.";
 
     } finally {
 
-        button.disabled = false;
-
+        sendButton.disabled = false;
         input.focus();
+
+        messages.scrollTop = messages.scrollHeight;
     }
+}
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    sendQuestion(input.value);
+});
+
+document.querySelectorAll(".suggestion").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const question = button.dataset.question;
+
+        sendQuestion(question);
+    });
+
+});
+
+clearButton.addEventListener("click", function() {
+
+    welcome();
+    input.focus();
 
 });
 
