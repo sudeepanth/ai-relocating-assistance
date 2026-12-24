@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>AI Relocating Assistance</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #00005c;
+}
+
+.chatbot {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-height: 320px;
+}
+
+.header {
+    background: #00005c;
+    color: white;
+    padding: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.subtitle {
+    font-size: 13px;
+    font-weight: normal;
+    margin-top: 5px;
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #ffffff;
+}
+
+.message {
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    max-width: 85%;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    background: #0073e6;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 3px;
+}
+
+.bot {
+    background: #eef4ff;
+    color: #00005c;
+    margin-right: auto;
+    border-bottom-left-radius: 3px;
+}
+
+.source {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #cbd8f0;
+    font-size: 13px;
+}
+
+.support-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #ef5e82;
+    color: #00005c;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    border-top: 1px solid #dddddd;
+    background: white;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #a0a0a0;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+button {
+    background: #0073e6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #005bb5;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+:focus-visible {
+    outline: 3px solid #ef5e82;
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 14px;
+        font-size: 18px;
+    }
+
+    .messages {
+        padding: 12px;
+    }
+
+    .message {
+        max-width: 95%;
+    }
+
+    .input-area {
+        padding: 10px;
+    }
+
+    button {
+        padding: 10px 12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="chatbot">
+
+    <header class="header">
+        AI Relocating Assistance
+
+        <div class="subtitle">
+            Your AI-powered relocation policy assistant
+        </div>
+    </header>
+
+    <main
+        id="messages"
+        class="messages"
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions"
+        aria-label="Chat conversation">
+
+        <div class="message bot">
+            Hello! I'm your AI Relocating Assistant.
+
+            Ask me a question about the relocation policy,
+            and I'll help you find the relevant information.
+        </div>
+
+    </main>
+
+    <form class="input-area" id="chatForm">
+
+        <input
+            id="question"
+            type="text"
+            maxlength="1000"
+            aria-label="Type your question"
+            placeholder="Ask your question..."
+            autocomplete="off"
+            required
+        >
+
+        <button id="sendButton" type="submit">
+            Send
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+const form = document.getElementById("chatForm");
+const input = document.getElementById("question");
+const messages = document.getElementById("messages");
+const button = document.getElementById("sendButton");
+
+function addMessage(text, type) {
+
+    const message = document.createElement("div");
+
+    message.className = "message " + type;
+
+    message.textContent = text;
+
+    messages.appendChild(message);
+
+    messages.scrollTop = messages.scrollHeight;
+
+    return message;
+}
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const question = input.value.trim();
+
+    if (!question) {
+        return;
+    }
+
+    addMessage(question, "user");
+
+    input.value = "";
+
+    button.disabled = true;
+
+    const loading = addMessage(
+        "Searching the relocation policy...",
+        "bot"
+    );
+
+    try {
+
+        const response = await fetch("/chat", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                question: question
+            })
+
+        });
+
+        const data = await response.json();
+
+        loading.remove();
+
+        const answer = addMessage(
+            data.answer || "No answer was returned.",
+            "bot"
+        );
+
+        // Display PDF source references
+        if (
+            Array.isArray(data.sources) &&
+            data.sources.length > 0
+        ) {
+
+            const reference = document.createElement("div");
+
+            reference.className = "source";
+
+            reference.textContent =
+                "Source: Relocation Policy | PDF page(s): " +
+                data.sources.join(", ");
+
+            answer.appendChild(reference);
+        }
+
+        // Display email support link
+        if (
+            (data.answer || "").includes(
+                "sudeepanth@gmail.com"
+            )
+        ) {
+
+            const link = document.createElement("a");
+
+            link.className = "support-link";
+
+            link.href =
+                "mailto:sudeepanth@gmail.com" +
+                "?subject=Relocation%20Assistance";
+
+            link.textContent = "Contact Support";
+
+            answer.appendChild(link);
+        }
+
+    } catch (error) {
+
+        loading.remove();
+
+        addMessage(
+            "Unable to connect to the assistant. " +
+            "Please try again later.",
+            "bot"
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+        input.focus();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
